@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Scan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: #0b0f1a;
+      color: #00ff88;
+      font-family: monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: #020409;
+      border: 2px solid #00ff88;
+      padding: 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0,255,136,0.3);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .log {
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      min-height: 120px;
+      margin-top: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .credit {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #6affb6;
+      opacity: 0.85;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 18px;
+      background: #00ff88;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FAKE SCAN -->
+  <div class="box" id="scanBox">
+    <h1>🔍 System Scan Running…</h1>
+    <div class="log" id="log"></div>
+  </div>
+
+  <!-- PRANK REVEAL -->
+  <div class="box hidden" id="prankBox">
+    <h1>😂 GOT YOU</h1>
+    <p>
+      Relax bro… nothing is wrong with your phone 😌  
+      You just got pranked.
+    </p>
+
+    <img src="https://i.imgur.com/8Km9tLL.jpg" alt="Funny face">
+
+    <div class="credit">
+      Code made by <strong>Simbilimbi</strong> —  
+      he learnt something new today on YouTube 😎📺
+    </div>
+
+    <button onclick="location.reload()">Run Again</button>
+  </div>
+
+  <script>
+    const lines = [
+      "Initializing scan...",
+      "Checking system files...",
+      "Scanning private data...",
+      "Analyzing social activity...",
+      "Finding embarrassing content...",
+      "⚠ Suspicious results detected...",
+      "Preparing report..."
+    ];
+
+    let i = 0;
+    const log = document.getElementById("log");
+
+    function typeLine() {
+      if (i < lines.length) {
+        log.innerHTML += lines[i] + "<br>";
+        i++;
+        setTimeout(typeLine, 700);
+      } else {
+        setTimeout(showPrank, 1200);
+      }
+    }
+
+    function showPrank() {
+      document.getElementById("scanBox").classList.add("hidden");
+      document.getElementById("prankBox").classList.remove("hidden");
+    }
+
+    typeLine();
+  </script>
+
+</body>
+</html>
